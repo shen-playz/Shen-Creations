@@ -1,0 +1,221 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAssetId(assetId) {
+      return assetId is string && assetId.size() >= 3 && assetId.size() <= 32 && assetId.matches('^(logo|music|work_[0-7]|reel_[0-7])$');
+    }
+
+    function isValidChunkId(chunkId) {
+      return chunkId is string && chunkId.size() >= 1 && chunkId.size() <= 2 && chunkId.matches('^[0-9]{1,2}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isPortfolioAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'shehan200518@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStr(v, maxLen) {
+      return v is string && v.size() <= maxLen;
+    }
+
+    function isValidFieldsMap(f) {
+      return f is map &&
+        f.keys().hasAll(['l1', 'l2', 'cap', 'logo', 'hint', 'talk', 'menu', 'botp', 'cat1', 'cat2', 'cat3', 'cat4', 'showreel']) &&
+        f.keys().hasOnly(['l1', 'l2', 'cap', 'logo', 'hint', 'talk', 'menu', 'botp', 'cat1', 'cat2', 'cat3', 'cat4', 'showreel']) &&
+        isStr(f.l1, 80) &&
+        isStr(f.l2, 80) &&
+        isStr(f.cap, 240) &&
+        isStr(f.logo, 40) &&
+        isStr(f.hint, 80) &&
+        isStr(f.talk, 40) &&
+        isStr(f.menu, 40) &&
+        isStr(f.botp, 320) &&
+        isStr(f.cat1, 40) &&
+        isStr(f.cat2, 40) &&
+        isStr(f.cat3, 40) &&
+        isStr(f.cat4, 40) &&
+        isStr(f.showreel, 60);
+    }
+
+    function isValidLinksMap(l) {
+      return l is map &&
+        l.keys().hasAll(['talkUrl', 'menuUrl', 'showreelUrl']) &&
+        l.keys().hasOnly(['talkUrl', 'menuUrl', 'showreelUrl']) &&
+        isStr(l.talkUrl, 500) &&
+        isStr(l.menuUrl, 500) &&
+        isStr(l.showreelUrl, 500);
+    }
+
+    function isValidContactMap(c) {
+      return c is map &&
+        c.keys().hasAll(['email', 'phone', 'location', 'copyright', 'social1Label', 'social1Url', 'social2Label', 'social2Url', 'social3Label', 'social3Url']) &&
+        c.keys().hasOnly(['email', 'phone', 'location', 'copyright', 'social1Label', 'social1Url', 'social2Label', 'social2Url', 'social3Label', 'social3Url']) &&
+        isStr(c.email, 120) &&
+        isStr(c.phone, 60) &&
+        isStr(c.location, 120) &&
+        isStr(c.copyright, 160) &&
+        isStr(c.social1Label, 40) &&
+        isStr(c.social1Url, 500) &&
+        isStr(c.social2Label, 40) &&
+        isStr(c.social2Url, 500) &&
+        isStr(c.social3Label, 40) &&
+        isStr(c.social3Url, 500);
+    }
+
+    function isValidBrandLogoMap(b) {
+      return b is map &&
+        b.keys().hasAll(['assetId', 'fileName', 'custom', 'externalSrc']) &&
+        b.keys().hasOnly(['assetId', 'fileName', 'custom', 'externalSrc']) &&
+        isStr(b.assetId, 32) &&
+        isStr(b.fileName, 160) &&
+        b.custom is bool &&
+        isStr(b.externalSrc, 500);
+    }
+
+    function isValidPortfolioState(data) {
+      return data is map &&
+        data.keys().hasAll(['fields', 'links', 'contact', 'brandLogo', 'worksJson', 'reelsJson', 'ownerUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['fields', 'links', 'contact', 'brandLogo', 'worksJson', 'reelsJson', 'ownerUid', 'createdAt', 'updatedAt']) &&
+        isValidFieldsMap(data.fields) &&
+        isValidLinksMap(data.links) &&
+        isValidContactMap(data.contact) &&
+        isValidBrandLogoMap(data.brandLogo) &&
+        data.worksJson is string && data.worksJson.size() >= 2 && data.worksJson.size() <= 20000 &&
+        data.reelsJson is string && data.reelsJson.size() >= 2 && data.reelsJson.size() <= 20000 &&
+        data.ownerUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMediaAsset(data, pathAssetId) {
+      return data is map &&
+        data.keys().hasAll(['assetId', 'kind', 'mimeType', 'fileName', 'byteLength', 'chunkCount', 'inlineDataUrl', 'ownerUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['assetId', 'kind', 'mimeType', 'fileName', 'byteLength', 'chunkCount', 'inlineDataUrl', 'ownerUid', 'createdAt', 'updatedAt']) &&
+        data.assetId == pathAssetId &&
+        (data.kind == 'image' || data.kind == 'video' || data.kind == 'audio') &&
+        data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 100 &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 160 &&
+        data.byteLength is int && data.byteLength > 0 && data.byteLength <= 15000000 &&
+        data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 32 &&
+        data.inlineDataUrl is string && data.inlineDataUrl.size() <= 700000 &&
+        data.ownerUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMediaChunk(data) {
+      return data is map &&
+        data.keys().hasAll(['index', 'data', 'ownerUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['index', 'data', 'ownerUid', 'createdAt', 'updatedAt']) &&
+        data.index is int && data.index >= 0 && data.index < 32 &&
+        data.data is string && data.data.size() >= 1 && data.data.size() <= 650000 &&
+        data.ownerUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Publicly readable portfolio document at /portfolio/main; strictly admin-writable
+    match /portfolio/{portfolioId} {
+      allow get: if portfolioId == 'main';
+      allow list: if false;
+      allow create: if isPortfolioAdmin() &&
+        portfolioId == 'main' &&
+        isValidPortfolioState(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isPortfolioAdmin() &&
+        portfolioId == 'main' &&
+        isValidPortfolioState(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['fields', 'links', 'contact', 'brandLogo', 'worksJson', 'reelsJson', 'updatedAt']);
+      allow delete: if isPortfolioAdmin() && portfolioId == 'main';
+    }
+
+    // Uploaded logo, custom audio, portfolio work media, and showreel thumbnails
+    match /media_assets/{assetId} {
+      allow get: if isValidAssetId(assetId);
+      allow list: if false;
+      allow create: if isPortfolioAdmin() &&
+        isValidAssetId(assetId) &&
+        isValidMediaAsset(incoming(), assetId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isPortfolioAdmin() &&
+        isValidAssetId(assetId) &&
+        isValidMediaAsset(incoming(), assetId) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['kind', 'mimeType', 'fileName', 'byteLength', 'chunkCount', 'inlineDataUrl', 'updatedAt']);
+      allow delete: if isPortfolioAdmin() && isValidAssetId(assetId);
+
+      // Master-Gated chunks subcollection
+      match /chunks/{chunkId} {
+        allow get: if isValidAssetId(assetId) && isValidChunkId(chunkId);
+        allow list: if false;
+        allow create: if isPortfolioAdmin() &&
+          isValidAssetId(assetId) &&
+          isValidChunkId(chunkId) &&
+          isValidMediaChunk(incoming()) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/media_assets/$(assetId)) &&
+          incoming().index < get(/databases/$(database)/documents/media_assets/$(assetId)).data.chunkCount;
+        allow update: if isPortfolioAdmin() &&
+          isValidAssetId(assetId) &&
+          isValidChunkId(chunkId) &&
+          isValidMediaChunk(incoming()) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['data', 'updatedAt']) &&
+          exists(/databases/$(database)/documents/media_assets/$(assetId)) &&
+          incoming().index < get(/databases/$(database)/documents/media_assets/$(assetId)).data.chunkCount;
+        allow delete: if isPortfolioAdmin() && isValidAssetId(assetId) && isValidChunkId(chunkId);
+      }
+    }
+
+    // Admin allowlist documents
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isPortfolioAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Startup connection check document
+    match /test/{testId} {
+      allow get: if testId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+  }
+}

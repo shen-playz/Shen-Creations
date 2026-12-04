@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "PortfolioState": {
+      "title": "PortfolioState",
+      "description": "Publicly readable portfolio configuration including copy, links, contact info, brand logo pointer, 8 portfolio work slots, and 8 showreel slots.",
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "object",
+          "description": "Map of hero, navigation, and footer copy strings (l1, l2, cap, logo, hint, talk, menu, botp, cat1, cat2, cat3, cat4, showreel)."
+        },
+        "links": {
+          "type": "object",
+          "description": "Action link targets (talkUrl, menuUrl, showreelUrl)."
+        },
+        "contact": {
+          "type": "object",
+          "description": "Public studio contact and social link fields."
+        },
+        "brandLogo": {
+          "type": "object",
+          "description": "Custom brand logo metadata pointing to media_assets/logo when custom is true."
+        },
+        "worksJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20000,
+          "description": "Serialized JSON array of the 8 portfolio ribbon/grid cards and their media_assets keys."
+        },
+        "reelsJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20000,
+          "description": "Serialized JSON array of the 8 showreel slots, titles, captions, YouTube URLs, and thumbnail media_assets keys."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fields",
+        "links",
+        "contact",
+        "brandLogo",
+        "worksJson",
+        "reelsJson",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded portfolio image, logo, reel thumbnail, audio track, or video metadata plus inline data URL for compact assets.",
+      "type": "object",
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^(logo|music|work_[0-7]|reel_[0-7])$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["image", "video", "audio"]
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "byteLength": {
+          "type": "number"
+        },
+        "chunkCount": {
+          "type": "number"
+        },
+        "inlineDataUrl": {
+          "type": "string",
+          "maxLength": 700000
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "assetId",
+        "kind",
+        "mimeType",
+        "fileName",
+        "byteLength",
+        "chunkCount",
+        "inlineDataUrl",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Ordered base64 data slice for larger uploaded portfolio media assets.",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "number"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 650000
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "index",
+        "data",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit admin allowlist record for delegated portfolio management.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "ConnectionTest": {
+      "title": "ConnectionTest",
+      "description": "Read-only connection verification target.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/portfolio/{portfolioId}": {
+      "schema": { "$ref": "#/entities/PortfolioState" },
+      "description": "Single public portfolio document at /portfolio/main."
+    },
+    "/media_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Uploaded logo, portfolio work media, and showreel thumbnails keyed by slot."
+    },
+    "/media_assets/{assetId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaChunk" },
+      "description": "Chunked media slices for uploaded videos or high-res files exceeding inline size."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents checked by isPortfolioAdmin()."
+    },
+    "/test/{testId}": {
+      "schema": { "$ref": "#/entities/ConnectionTest" },
+      "description": "Startup Firestore connectivity probe at /test/connection."
+    }
+  }
+}

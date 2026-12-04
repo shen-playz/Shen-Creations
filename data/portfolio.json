@@ -1,0 +1,89 @@
+{
+  "fields": {
+    "l1": "CRAFT IN",
+    "l2": "MOTION",
+    "cap": "Exploring ideas through daily design practice.",
+    "logo": "VANTE",
+    "hint": "START A PROJECT  →",
+    "talk": "LET'S TALK",
+    "menu": "MENU",
+    "botp": "Concepts, explorations and interface experiments shared openly as part of our creative process.",
+    "cat1": "VISUALS",
+    "cat2": "FILM",
+    "cat3": "MUSIC",
+    "cat4": "EXPERIMENTS",
+    "showreel": "VIEW SHOWREEL"
+  },
+  "links": {
+    "talkUrl": "#",
+    "menuUrl": "#",
+    "showreelUrl": "#"
+  },
+  "works": [
+    {
+      "slot": 0,
+      "title": "Roadster 3D",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/roadster-3d-car-landing.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    },
+    {
+      "slot": 1,
+      "title": "Living Portrait",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/living-portrait-hero.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    },
+    {
+      "slot": 2,
+      "title": "Particle Self",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    },
+    {
+      "slot": 3,
+      "title": "Robot Jellyfish",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/medusa-jellyfish-hero.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    },
+    {
+      "slot": 4,
+      "title": "Ink Reveal",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/ink-reveal-hover.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    },
+    {
+      "slot": 5,
+      "title": "Space Voyage",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/space-voyage-video.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    },
+    {
+      "slot": 6,
+      "title": "Helion Dispatch",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/helion-dispatch-landing.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    },
+    {
+      "slot": 7,
+      "title": "Honey Bee",
+      "src": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/honey-bee-melli-landing.mp4",
+      "kind": "video",
+      "custom": false,
+      "fileName": ""
+    }
+  ],
+  "updatedAt": "2026-12-01T08:29:24.480Z"
+}

@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio Portfolio</title>
+    <meta name="description" content="Creative portfolio and motion showcase." />
+    <meta property="og:title" content="Studio Portfolio" />
+    <meta property="og:description" content="Creative portfolio and motion showcase." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Oswald:wght@500;600&family=Outfit:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700&family=Unbounded:wght@500;600&display=swap" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
+    <style>
+:root{
+  --bg:#0a0a0b;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14);
+  --hl-font:'Inter Tight',system-ui,sans-serif;--hl-weight:400;--hl-track:-.055em;--hl-track-mob:-.045em;--hl-lh:1;--hl-size-scale:1;
+  --cur-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 2.5L4.5 19.8L8.9 15.6L11.8 21.4L14.2 20.2L11.3 14.5L17.2 14.5Z' fill='%23000000' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, default;
+  --cur-pointer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 2.5C8.6 2.5 8 3.2 8 4.1V11.2L6.3 9.7C5.5 9.1 4.4 9.3 3.9 10.1C3.5 10.8 3.7 11.7 4.3 12.2L8.9 16.9C9.7 17.8 10.9 18.5 12.2 18.5H15.6C17.8 18.5 19.5 16.7 19.5 14.5V9.5C19.5 8.6 18.8 8 18 8C17.6 8 17.2 8.2 16.9 8.4C16.7 7.6 16 7 15.1 7C14.7 7 14.3 7.2 14 7.4C13.8 6.6 13.1 6 12.2 6C11.8 6 11.4 6.2 11 6.4V4.1C11 3.2 10.4 2.5 9.5 2.5Z' fill='%23ffffff' stroke='%23000000' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 9 2, pointer;
+  --cur-text:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 4.5H15.5M8.5 19.5H15.5M12 4.5V19.5' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8.5 4.5H15.5M8.5 19.5H15.5M12 4.5V19.5' stroke='%23000000' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);cursor:var(--cur-arrow)}
+body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:var(--cur-arrow)}
+a,button,#drop-zone,.stage.card-hover{cursor:var(--cur-pointer)}
+input,textarea{cursor:var(--cur-text)}
+body:not(.portfolio-ready) #track .stage > *:not(#bg-grad),
+body:not(.portfolio-ready) #site-footer,
+body:not(.portfolio-ready) #whatsapp-fab,
+body:not(.portfolio-ready) #christmas-snow{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+body.portfolio-ready #track .stage > *,
+body.portfolio-ready #site-footer,
+body.portfolio-ready #whatsapp-fab{transition:opacity .28s ease}
+body.portfolio-ready #christmas-snow{transition:opacity .45s ease}
+#track{height:480vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);contain:layout paint}
+#bg-grad{position:absolute;left:0;right:0;top:0;height:320vh;pointer-events:none;z-index:0;will-change:transform;background:linear-gradient(180deg,#09090b 0%,#0f1015 24%,#08080a 50%,#111218 76%,#08080a 100%)}
+.blur-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.b1{width:95vmax;height:95vmax;left:-24vw;top:-12vh;background:radial-gradient(circle,rgba(232,236,246,.16) 0%,rgba(126,132,150,.065) 36%,rgba(10,10,11,0) 70%);animation:blurDriftA 14s ease-in-out infinite alternate}
+.b2{width:88vmax;height:88vmax;right:-20vw;top:34vh;background:radial-gradient(circle,rgba(244,241,234,.13) 0%,rgba(106,108,118,.05) 38%,rgba(10,10,11,0) 70%);animation:blurDriftB 18s ease-in-out infinite alternate}
+.b3{width:105vmax;height:105vmax;left:8vw;top:92vh;background:radial-gradient(circle,rgba(212,220,238,.15) 0%,rgba(96,104,124,.06) 38%,rgba(10,10,11,0) 72%);animation:blurDriftC 16s ease-in-out infinite alternate}
+.b4{width:92vmax;height:92vmax;left:-24vw;top:156vh;background:radial-gradient(circle,rgba(244,241,234,.14) 0%,rgba(116,118,128,.055) 36%,rgba(10,10,11,0) 70%);animation:blurDriftB 15s ease-in-out infinite alternate-reverse}
+.b5{width:98vmax;height:98vmax;right:-18vw;top:214vh;background:radial-gradient(circle,rgba(222,228,242,.15) 0%,rgba(104,112,132,.06) 36%,rgba(10,10,11,0) 70%);animation:blurDriftA 17s ease-in-out infinite alternate-reverse}
+.b6{width:96vmax;height:96vmax;left:10vw;top:248vh;background:radial-gradient(circle,rgba(244,241,234,.12) 0%,rgba(98,100,112,.045) 38%,rgba(10,10,11,0) 72%);animation:blurDriftC 19s ease-in-out infinite alternate}
+@keyframes blurDriftA{0%{transform:translate3d(-3vw,-2vh,0) scale(1)}100%{transform:translate3d(4vw,3vh,0) scale(1.07)}}
+@keyframes blurDriftB{0%{transform:translate3d(3vw,2vh,0) scale(1.04)}100%{transform:translate3d(-4vw,-3vh,0) scale(.95)}}
+@keyframes blurDriftC{0%{transform:translate3d(-2vw,3vh,0) scale(.97)}100%{transform:translate3d(3vw,-2vh,0) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.blur-orb{animation:none}}
+.hl{position:absolute;left:0;right:0;font-family:var(--hl-font);font-weight:var(--hl-weight);font-size:calc(clamp(40px,6.7vw,130px) * var(--hl-size-scale));line-height:var(--hl-lh);letter-spacing:var(--hl-track);white-space:nowrap;text-align:center;will-change:transform}
+#l1{top:calc(50% - .98em)}
+#l2{top:calc(50% + .03em)}
+#l1 span,#l2 span{display:inline-block}
+#l1 span{margin-right:15vw}
+#l2 span{margin-left:15vw}
+#cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15em;text-align:center;font-size:clamp(9px,.74vw,13px);font-weight:500;line-height:1.3;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);will-change:transform,opacity}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform:translateZ(0)}
+.top{position:absolute;left:32px;right:32px;top:26px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2}
+.top{justify-content:flex-start}.acts{margin-left:auto}
+#pager{display:flex;margin:-26px 0 0 28px;pointer-events:auto}
+#pager span{display:grid;place-items:center;width:44px;height:50px;border:1px solid var(--line);border-top:0;margin-left:-1px;font:400 11px 'IBM Plex Mono',monospace;color:var(--mid)}
+#glow{position:absolute;left:0;right:0;top:0;height:44%;background:linear-gradient(180deg,rgba(220,234,255,.11) 0%,rgba(244,241,234,.045) 45%,rgba(244,241,234,0) 100%);pointer-events:none}
+#cross{position:absolute;left:32px;right:32px;top:37.5%;height:1px;background:var(--line);pointer-events:none}
+#cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'IBM Plex Mono',monospace;color:var(--mid);background:rgba(10,10,11,.78);border-radius:3px;padding:0 .3em;line-height:1.2}
+.logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600;letter-spacing:.09em}
+.logo svg{width:22px;height:18px;fill:var(--ink)}
+.logo img{display:block;height:26px;width:auto;max-width:160px;object-fit:contain}
+.logo img[hidden],.logo svg[hidden],.logo span:empty{display:none}
+.acts{display:flex;align-items:center;gap:7px;pointer-events:auto}
+.acts a,.acts button{display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;border:1px solid rgba(244,241,234,.55);border-radius:99px;background:transparent;color:var(--ink);text-decoration:none;font:500 12px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.06em;cursor:var(--cur-pointer);transition:background .2s,color .2s,border-color .2s}
+.acts a:hover,.acts button:hover,.acts button[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts a i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.acts a b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.acts .eq{display:inline-flex;align-items:flex-end;gap:2px;height:10px;width:11px;flex-shrink:0}
+.acts .eq span{display:block;width:2px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;animation:eqBar 1.25s ease-in-out infinite alternate}
+.acts .eq span:nth-child(2){animation-delay:-.45s}
+.acts .eq span:nth-child(3){animation-delay:-.88s}
+.acts .tr-ico{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.acts button[aria-pressed="false"]{border-color:rgba(244,241,234,.28);color:var(--mid)}
+.acts button[aria-pressed="false"]:hover{color:var(--bg);border-color:var(--ink)}
+.acts button[aria-pressed="false"] .eq span{animation:none;transform:scaleY(.22)}
+@keyframes eqBar{0%{transform:scaleY(.28)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.acts .eq span{animation:none;transform:scaleY(.65)}}
+#hint{position:absolute;left:50%;top:33px;transform:translateX(-50%);font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line);z-index:2}
+.bot{position:absolute;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;font-size:12.5px;line-height:1.35;pointer-events:none;z-index:2}
+.bot p{color:var(--ink);max-width:21em;transition:opacity .35s ease}
+.bot .mid{font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;transition:opacity .35s ease}
+body.footer-in-view .bot p,body.footer-in-view .bot .mid{opacity:0;pointer-events:none}
+.bot .mid s{text-decoration:none;color:var(--mid);margin:0 .9em}
+.bot .r{justify-self:end;display:flex;gap:12px;align-items:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.bot .r:after{content:"";width:22px;height:1px;background:var(--ink)}
+#rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0);pointer-events:none;will-change:transform}
+#name{position:absolute;left:0;top:0;padding:6px 11px;background:var(--ink);color:var(--bg);border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .16s;white-space:nowrap;z-index:3}
+.hl{pointer-events:none}
+.bot .r a{pointer-events:auto;color:inherit;text-decoration:none}
+#site-footer{position:relative;z-index:4;background:#08080a;border-top:1px solid var(--line);padding:44px 32px 28px;color:var(--ink);contain:layout paint}
+#site-footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent 4%,rgba(220,234,255,.32) 30%,rgba(244,241,234,.42) 50%,rgba(220,234,255,.32) 70%,transparent 96%)}
+#site-footer::after{content:"";position:absolute;left:0;right:0;top:0;height:36px;pointer-events:none;background:radial-gradient(68% 100% at 50% 0,rgba(220,234,255,.07) 0%,transparent 75%)}
+.sf-inner{max-width:1376px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:32px;align-items:start}
+.sf-brand{display:flex;flex-direction:column;gap:12px}
+.sf-logo{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;letter-spacing:.09em}
+.sf-logo svg{width:19px;height:15px;fill:var(--ink)}
+.sf-logo img{display:block;height:22px;width:auto;max-width:140px;object-fit:contain}
+.sf-logo img[hidden],.sf-logo svg[hidden],.sf-logo span:empty{display:none}
+.sf-bio{font-size:13px;line-height:1.5;color:var(--mid);max-width:28ch}
+.sf-col{display:flex;flex-direction:column;gap:10px}
+.sf-col h2{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:2px}
+.sf-links{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.sf-links a,.sf-links button{background:none;border:0;padding:0;color:var(--ink);text-decoration:none;font:400 13.5px/1.35 'Inter Tight',system-ui,sans-serif;cursor:var(--cur-pointer);transition:opacity .15s}
+.sf-links a:hover,.sf-links button:hover{opacity:.65}
+.sf-loc{font-size:13px;color:var(--mid);line-height:1.4}
+.sf-bottom{max-width:1376px;margin:34px auto 0;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;color:var(--mid)}
+.sf-bottom-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.sf-snow-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(244,241,234,.22);border-radius:99px;padding:4px 10px;color:var(--ink);font:400 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;cursor:var(--cur-pointer);transition:border-color .18s,background .18s,color .18s,opacity .18s;white-space:nowrap}
+.sf-snow-btn:hover{border-color:rgba(244,241,234,.55);background:rgba(244,241,234,.08)}
+.sf-snow-btn[aria-pressed="false"]{color:var(--mid);border-color:rgba(244,241,234,.14)}
+.sf-snow-btn[aria-pressed="true"]{border-color:rgba(244,241,234,.34);background:rgba(244,241,234,.06)}
+.sf-snow-btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#christmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+#site-footer.sf-anim .sf-reveal{opacity:0;transform:translate3d(0,14px,0);transition:opacity .7s cubic-bezier(.22,1,.36,1) var(--sf-d,0ms),transform .7s cubic-bezier(.22,1,.36,1) var(--sf-d,0ms);will-change:opacity,transform}
+#site-footer.sf-anim.is-visible .sf-reveal{opacity:1;transform:translate3d(0,0,0)}
+.tr-backdrop[hidden]{display:none !important}
+.tr-backdrop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.74);backdrop-filter:blur(6px)}
+.tr-panel{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#0e0e11;border:1px solid rgba(244,241,234,.18);border-radius:16px;padding:22px;color:var(--ink);display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.tr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.tr-eyebrow{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.tr-title{margin-top:4px;font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.tr-icon-btn{width:32px;height:32px;border-radius:99px;border:1px solid rgba(244,241,234,.22);background:transparent;color:var(--ink);font-size:18px;line-height:1;display:grid;place-items:center;cursor:var(--cur-pointer);transition:background .15s,color .15s}
+.tr-icon-btn:hover{background:var(--ink);color:var(--bg)}
+.tr-field{display:flex;flex-direction:column;gap:6px}
+.tr-label{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.tr-select{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(244,241,234,.22);background:#15151a;color:var(--ink);font:400 14px 'Inter Tight',system-ui,sans-serif}
+.tr-select:focus{outline:none;border-color:var(--ink)}
+.tr-section{background:#131317;border:1px solid rgba(244,241,234,.12);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tr-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tr-section-title{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.tr-status-pill{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.tr-status-pill[data-active="true"]{color:var(--ink)}
+.tr-hint{font-size:12.5px;line-height:1.45;color:var(--mid)}
+.tr-row{display:flex;flex-wrap:wrap;gap:8px}
+.tr-btn{height:36px;padding:0 15px;border-radius:99px;font:500 12px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.04em;cursor:var(--cur-pointer);transition:background .15s,color .15s,opacity .15s;border:1px solid transparent}
+.tr-btn:disabled{opacity:.5;cursor:not-allowed}
+.tr-btn[hidden]{display:none !important}
+.tr-btn-primary{flex:1 1 150px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tr-btn-primary:hover:not(:disabled){opacity:.9}
+.tr-btn-secondary{flex:1 1 170px;background:transparent;color:var(--ink);border-color:rgba(244,241,234,.45)}
+.tr-btn-secondary:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.tr-btn-ghost{background:transparent;color:var(--ink);border-color:rgba(244,241,234,.28)}
+.tr-btn-ghost:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.tr-transcripts[hidden]{display:none !important}
+.tr-transcripts{background:#0b0b0d;border:1px solid rgba(244,241,234,.1);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:9px}
+.tr-t-block{display:flex;flex-direction:column;gap:2px}
+.tr-t-label{font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.tr-t-text{font-size:12.5px;line-height:1.45;color:rgba(244,241,234,.85)}
+.tr-t-text-accent{color:var(--ink);font-weight:500}
+.tr-error[hidden]{display:none !important}
+.tr-error{border:1px solid rgba(248,113,113,.45);background:rgba(239,68,68,.12);color:#fecaca;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+#whatsapp-fab[hidden]{display:none !important}
+#whatsapp-fab{position:fixed;right:32px;bottom:66px;z-index:40;width:46px;height:46px;border-radius:99px;background:#25D366;color:#fff;border:1px solid rgba(255,255,255,.24);box-shadow:0 10px 28px rgba(0,0,0,.48);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:var(--cur-pointer);transition:transform .16s ease,background .16s ease,opacity .28s ease}
+#whatsapp-fab:hover{background:#20bd5a;transform:translateY(-2px) scale(1.04)}
+#whatsapp-fab:active{transform:scale(.96)}
+#whatsapp-fab svg{width:25px;height:25px;fill:currentColor;display:block}
+@media (prefers-reduced-motion:reduce){
+  #site-footer.sf-anim .sf-reveal{opacity:1;transform:none;transition:none}
+  #whatsapp-fab{transition:none}
+}
+@media (max-width:900px){
+  .sf-inner{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media (max-width:760px){
+  html,body{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .blur-orb.b4,.blur-orb.b5,.blur-orb.b6{display:none}
+  .top{left:14px;right:14px;top:14px;gap:8px}
+  .bot{left:14px;right:14px;bottom:14px;grid-template-columns:1fr auto;gap:12px}
+  .bot .mid{display:none}
+  .logo{font-size:15px;gap:7px;min-width:0;flex:1 1 auto}
+  .logo svg{width:17px;height:14px;flex-shrink:0}
+  .logo img{height:21px;max-width:96px;flex-shrink:0}
+  .logo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acts{flex-shrink:0;gap:5px}
+  .acts a,.acts button{height:30px;padding:0 10px;gap:6px;font-size:10.5px;white-space:nowrap}
+  #pager{display:none}
+  #hint{top:58px;font-size:10.5px;letter-spacing:.05em;white-space:nowrap;padding-bottom:4px}
+  .hl{font-size:calc(clamp(28px,10.2vw,52px) * var(--hl-size-scale));letter-spacing:var(--hl-track-mob)}
+  #l1{top:calc(50% - 1.55em)}
+  #l2{top:calc(50% - .48em)}
+  #l1 span,#l2 span{margin:0;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  #cap{top:calc(50% + clamp(32px,9vw,54px));width:min(82vw,26ch);font-size:11px;line-height:1.45;transform:translate(-50%,0)}
+  .bot p{max-width:24ch;font-size:10.5px;line-height:1.35}
+  .bot .r{font-size:10.5px;white-space:nowrap;gap:8px}
+  .bot .r:after{width:14px}
+  #whatsapp-fab{right:14px;bottom:54px;width:42px;height:42px}
+  #whatsapp-fab svg{width:22px;height:22px}
+  #site-footer{padding:34px 16px 22px}
+  .sf-inner{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:440px){
+  #sound-label{display:none}
+  .acts{gap:4px}
+  .acts a,.acts button{height:28px;padding:0 7px;gap:4px;font-size:9.5px}
+  .logo{font-size:13.5px;gap:5px}
+  .logo svg{width:15px;height:12px}
+  .logo img{height:18px;max-width:68px}
+}
+    </style>
+  </head>
+  <body>
+<div id="track">
+  <main class="stage" id="stage">
+    <div id="bg-grad" aria-hidden="true">
+      <div class="blur-orb b1"></div>
+      <div class="blur-orb b2"></div>
+      <div class="blur-orb b3"></div>
+      <div class="blur-orb b4"></div>
+      <div class="blur-orb b5"></div>
+      <div class="blur-orb b6"></div>
+    </div>
+    <h1 aria-label="Portfolio">
+      <div class="hl" id="l1" aria-hidden="true"><span data-key="l1"></span></div>
+      <div class="hl" id="l2" aria-hidden="true"><span data-key="l2"></span></div>
+    </h1>
+    <div id="cap" data-key="cap"></div>
+    <div id="glow"></div>
+    <div id="cross"><i>+</i></div>
+    <div id="rule"></div>
+    <canvas id="gl"></canvas>
+    <div id="hint"><span data-key="hint"></span></div>
+    <header class="top">
+      <div class="logo"><svg id="brand-logo-svg" viewBox="0 0 22 18" hidden><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg><img id="brand-logo-img" alt="Brand logo" hidden /><span data-key="logo"></span></div>
+      <div id="pager"><span>←</span><span>→</span></div>
+      <nav class="acts"><button type="button" id="translate-toggle" aria-expanded="false" aria-label="Open language translator"><svg class="tr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="translate-code">EN</span></button><button type="button" id="sound-toggle" aria-pressed="true" aria-label="Turn off ambient music" data-audio-state="standby"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span id="sound-label">MUSIC ON</span></button><a href="#" id="talk-link"><i></i><span data-key="talk"></span></a><a href="#" id="menu-link"><span data-key="menu"></span><b></b></a></nav>
+    </header>
+    <footer class="bot">
+      <p data-key="botp"></p>
+      <div class="mid" id="bot-categories"><span data-key="cat1"></span><s class="cat-sep">/</s><span data-key="cat2"></span><s class="cat-sep">/</s><span data-key="cat3"></span><s class="cat-sep">/</s><span data-key="cat4"></span></div>
+      <div class="r"><a href="/showreel" id="showreel-link" data-key="showreel"></a></div>
+    </footer>
+    <div id="name"></div>
+  </main>
+</div>
+<footer id="site-footer" aria-label="Bottom Navigation and Contact Details">
+  <div class="sf-inner">
+    <div class="sf-brand sf-reveal" style="--sf-d:0ms">
+      <div class="sf-logo"><svg id="footer-logo-svg" viewBox="0 0 22 18" aria-hidden="true" hidden><path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z"/></svg><img id="footer-logo-img" alt="Brand logo" hidden /><span data-key="logo"></span></div>
+      <p class="sf-bio" data-key="botp"></p>
+    </div>
+    <nav class="sf-col sf-reveal" style="--sf-d:70ms" aria-label="Footer Navigation">
+      <h2 data-tr="nav_heading">Navigation</h2>
+      <div class="sf-links">
+        <button type="button" id="nav-top" data-tr="nav_top">Back to Top ↑</button>
+        <button type="button" id="nav-works" data-tr="nav_works">Works Grid</button>
+        <a href="#" id="footer-talk-link" data-key="talk"></a>
+        <a href="/showreel" id="footer-showreel-link" data-key="showreel"></a>
+      </div>
+    </nav>
+    <div class="sf-col sf-reveal" style="--sf-d:140ms">
+      <h2 data-tr="contact_heading">Contact</h2>
+      <div class="sf-links">
+        <a href="#" id="contact-email-link" style="display:none"></a>
+        <a href="#" id="contact-phone-link" style="display:none"></a>
+        <span class="sf-loc" id="contact-location-text" style="display:none"></span>
+      </div>
+    </div>
+    <div class="sf-col sf-reveal" style="--sf-d:210ms">
+      <h2 data-tr="connect_heading">Connect</h2>
+      <div class="sf-links">
+        <a href="#" id="social-link-1" style="display:none"></a>
+        <a href="#" id="social-link-2" style="display:none"></a>
+        <a href="#" id="social-link-3" style="display:none"></a>
+      </div>
+    </div>
+  </div>
+  <div class="sf-bottom sf-reveal" style="--sf-d:260ms">
+    <span id="contact-copyright-text"></span>
+    <div class="sf-bottom-meta">
+      <span id="footer-categories"><span data-key="cat1"></span><span class="fcat-sep"> / </span><span data-key="cat2"></span><span class="fcat-sep"> / </span><span data-key="cat3"></span><span class="fcat-sep"> / </span><span data-key="cat4"></span></span>
+      <button type="button" id="snow-toggle" class="sf-snow-btn" aria-pressed="true" aria-label="Toggle Christmas snowfall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.93 6.93l14.14 10.14M19.07 6.93L4.93 17.07M12 2l2.5 2.5M12 2L9.5 4.5M12 22l2.5-2.5M12 22l-2.5-2.5"/></svg><span id="snow-toggle-label">Snow: On</span></button>
+    </div>
+  </div>
+</footer>
+<canvas id="christmas-snow" data-testid="christmas-snow" aria-hidden="true"></canvas>
+<a id="whatsapp-fab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.804 5.744-12.804 12.804 0 2.256.59 4.458 1.71 6.398L3.1 28.99l6.74-1.768a12.74 12.74 0 0 0 6.164 1.586h.006c7.058 0 12.802-5.744 12.802-12.804S23.064 3.2 16.004 3.2zm7.46 18.188c-.314.888-1.832 1.698-2.55 1.804-.65.098-1.472.14-2.376-.148-.548-.174-1.25-.406-2.15-.794-3.784-1.634-6.256-5.448-6.444-5.7-.188-.252-1.538-2.046-1.538-3.904 0-1.858.972-2.77 1.318-3.148.346-.378.754-.472 1.006-.472.252 0 .504.002.724.014.232.012.544-.088.852.65.314.756 1.07 2.61 1.164 2.798.094.188.156.408.032.66-.126.252-.188.408-.378.628-.188.22-.396.492-.566.66-.188.188-.384.392-.166.77.22.378.976 1.61 2.094 2.606 1.438 1.282 2.65 1.68 3.028 1.868.378.188.598.158.818-.094.22-.252.944-1.102 1.196-1.48.252-.378.504-.314.85-.188.346.126 2.202 1.038 2.58 1.226.378.188.628.282.722.44.094.158.094.914-.22 1.802z"/></svg></a>
+<script type="module">
+import * as THREE from 'three';
+import {
+  CALM_CHORD_PROGRESSION,
+  DEFAULT_MUSIC_VOLUME,
+  STORAGE_MUTE_KEY,
+  clampMusicVolume,
+  computeChordMasterGain,
+  getSoundButtonMeta,
+  nextChordIndex,
+  resolvePlaybackState,
+} from '/src/ambientAudio.ts';
+import {smoothProgress} from '/src/motionSmooth.ts';
+import {buildGmailComposeUrl, getHeroFontOption} from '/src/portfolioConfig.ts';
+import {loadAdminVault} from '/src/adminVault.ts';
+import {
+  fetchCloudPortfolio,
+  fetchMediaAssetFromCloud,
+  hasCloudQuotaBackoff,
+  readCachedCloudPortfolio,
+  readCachedMediaAsset,
+} from '/src/portfolioCloud.ts';
+import {sanitizeClientDisplayUrl} from '/src/portfolioCloudHelpers.ts';
+import {subscribePortfolioUpdates} from '/src/portfolioSyncBus.ts';
+import {hydratePortfolioFromVault, isPortfolioAtFactoryDefaults} from '/src/vaultSync.ts';
+import {
+  CARD_H,
+  CARD_W,
+  GAP,
+  GZ,
+  PH0,
+  PH1,
+  STEP,
+  clamp,
+  computeFov,
+  computeGridSlot,
+  computeHeadlinePose,
+  computeRibbonCardScale,
+  ease,
+  mix,
+  out,
+  span,
+} from '/src/ribbonMath.ts';
+import {mountTranslatorDrawer} from '/src/translatorDrawer.ts';
+import {buildWhatsAppUrl, computeFloatingWhatsAppBottom} from '/src/whatsappWidget.ts';
+import {mountChristmasSnow} from '/src/christmasSnowCanvas.ts';
+
+const WORK_SLOT_COUNT = 8;
+const $ = id => document.getElementById(id);
+
+/* ---------- renderer ---------- */
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+renderer.setClearColor(0, 0);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+const glCtx = renderer.getContext();
+const dbgInfo = glCtx.getExtension('WEBGL_debug_renderer_info');
+const glRendererName = dbgInfo ? String(glCtx.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL) || '') : '';
+const isSoftwareGl = /swiftshader|llvmpipe|softpipe|software/i.test(glRendererName);
+
+/* ---------- christmas snowfall ---------- */
+const snowCanvasEl = $('christmas-snow');
+const snowToggleBtn = $('snow-toggle');
+const snowToggleLabel = $('snow-toggle-label');
+const syncSnowToggleUi = enabled => {
+  if (!snowToggleBtn) return;
+  snowToggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+  if (snowToggleLabel) snowToggleLabel.textContent = enabled ? 'Snow: On' : 'Snow: Off';
+};
+const snowController = snowCanvasEl
+  ? mountChristmasSnow({
+      canvas: snowCanvasEl,
+      isSoftwareGl,
+      onEnabledChange: syncSnowToggleUi,
+    })
+  : null;
+snowToggleBtn?.addEventListener('click', () => {
+  snowController?.toggle();
+});
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(computeFov(1), 1, .1, 100);
+let needsRender = true;
+
+/* ---------- ribbon path ---------- */
+let path, PATH_L = 1;
+const SAMPLES = 1200, pathP = [], pathT = [];
+function buildPath() {
+  const pts = [];
+  for (let i = 0; i <= 160; i++) {
+    const t = i / 160, ph = mix(PH0, PH1, t), cs = Math.cos(ph), u = 2 * t - 1;
+    // a shallow arc close to the camera, then long runs far behind it
+    const depth = cs > 0 ? 7.6 + 16.4 * cs ** .9 : 7.6 + 2.2 * cs;
+    const edge = .84 + .5 * span(.14 - t, 0, .14) + .8 * span(t, .84, 1);
+    pts.push(new THREE.Vector3(edge * Math.sin(ph) * depth * .561, .5 * Math.sign(u) * Math.abs(u) ** 1.4 * depth * .63, -depth));
+  }
+  path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  path.arcLengthDivisions = 1500;
+  PATH_L = path.getLength(); pathP.length = pathT.length = 0;
+  for (let i = 0; i <= SAMPLES; i++) { const u = i / SAMPLES; pathP.push(path.getPointAt(u)); pathT.push(path.getTangentAt(u)); }
+}
+const at = (s, op, ot) => {
+  const f = clamp(s / PATH_L) * SAMPLES, i = Math.min(SAMPLES - 1, Math.floor(f)), k = f - i;
+  op.lerpVectors(pathP[i], pathP[i + 1], k); ot.lerpVectors(pathT[i], pathT[i + 1], k).normalize();
+};
+
+/* ---------- cards ---------- */
+const NX = 28, NY = 3;
+const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const fs = `uniform sampler2D map;uniform vec2 cover;uniform float aspect,ready,radius;varying vec2 vUv;
+void main(){
+  vec2 q=(abs(vUv-.5)-.5)*vec2(aspect,1.)+radius;
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+  float px=fwidth(d),a=1.-smoothstep(-px,px,d);
+  if(a<.01)discard;
+  vec2 uv=vUv;if(!gl_FrontFacing)uv.x=1.-uv.x;
+  vec3 c=mix(vec3(.075),texture2D(map,(uv-.5)*cover+.5).rgb,ready);
+  float edge=smoothstep(-.012-px,-.012,d);
+  gl_FragColor=vec4(mix(c,vec3(1.),edge*.1),a);
+}`;
+function applyCoverAspect(c, mediaW, mediaH) {
+  if (!mediaW || !mediaH) return;
+  const va = mediaW / mediaH, ca = CARD_W / CARD_H;
+  c.mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
+  c.mat.uniforms.ready.value = 1;
+  needsRender = true;
+}
+
+const cards = Array.from({length: WORK_SLOT_COUNT}, (_, i) => {
+  const v = document.createElement('video');
+  Object.assign(v, {muted:true, loop:true, playsInline:true, preload:'auto'});
+  v.setAttribute('playsinline', '');
+  const tex = new THREE.VideoTexture(v);
+  tex.colorSpace = THREE.NoColorSpace; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+  const mat = new THREE.ShaderMaterial({vertexShader:vs, fragmentShader:fs, transparent:true, side:THREE.DoubleSide,
+    uniforms:{map:{value:tex}, cover:{value:new THREE.Vector2(1, 1)}, aspect:{value:CARD_W / CARD_H}, ready:{value:0}, radius:{value:.018}}});
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+  const c = {i, title:'', kind:'video', currentSrc:'', imgTex:null, v, tex, geo, mat, mesh, rect:null, settledKey:'', lastVideoTime:-1};
+  v.addEventListener('loadeddata', () => {
+    if (c.kind !== 'video') return;
+    applyCoverAspect(c, v.videoWidth, v.videoHeight);
+    if (c.mesh.visible && v.paused) v.play().catch(() => {});
+  });
+  return c;
+});
+
+/* ---------- layout ---------- */
+const trackEl = $('track');
+let W = 1, H = 1, asp = 1, cols = 4, rows = 2, rScale = 1, layoutKey = '1x1', trackScrollSpan = 1, trackHeight = 1, lastW = 0, lastH = 0;
+let lastIntro = -1, lastCapA = -1, lastHlOpacity = -1, lastRule = -1, lastRun = NaN, lastRise = NaN;
+function resize() {
+  const nextW = innerWidth, nextH = innerHeight;
+  if (lastW && nextW === lastW && nextW <= 760 && Math.abs(nextH - lastH) < 110) return;
+  lastW = nextW; lastH = nextH;
+  W = nextW; H = nextH; asp = W / Math.max(1, H);
+  layoutKey = `${W}x${H}`;
+  trackHeight = trackEl.offsetHeight;
+  trackScrollSpan = Math.max(1, trackHeight - H);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, isSoftwareGl ? 1 : (W <= 760 ? 1.5 : 1.75)));
+  renderer.setSize(W, H, false);
+  camera.aspect = asp;
+  camera.fov = computeFov(asp);
+  camera.updateProjectionMatrix();
+  rScale = computeRibbonCardScale(asp);
+  cols = asp < .9 ? 2 : 4; rows = asp < .9 ? 4 : 2;
+  lastRun = NaN; lastRise = NaN; lastHlOpacity = -1; lastCapA = -1;
+  for (const c of cards) c.settledKey = '';
+  needsRender = true;
+}
+addEventListener('resize', resize); resize(); buildPath();
+
+/* ---------- scroll ---------- */
+let target = 0, p = 0, frozen = false, stageInViewport = true;
+const readScroll = () => {
+  target = clamp(scrollY / trackScrollSpan);
+  stageInViewport = scrollY < trackHeight + 40;
+  needsRender = true;
+};
+addEventListener('scroll', readScroll, {passive:true}); readScroll();
+
+/* ---------- pose ---------- */
+const op = new THREE.Vector3(), ot = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3();
+function poseRibbon(c, head, scale) {
+  c.settledKey = '';
+  const cardW = CARD_W * scale, cardH = CARD_H * scale, stepS = STEP * scale;
+  const pos = c.geo.attributes.position, centre = head - c.i * stepS, rowSpan = NX + 1;
+  for (let ix = 0; ix <= NX; ix++) {
+    const lu = ix / NX - .5;
+    at(centre + lu * cardW, op, ot);
+    // keep the sheet upright, leaning a little into the turn
+    up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
+    for (let iy = 0; iy <= NY; iy++) {
+      const k = iy * rowSpan + ix, lv = .5 - iy / NY;
+      vp.copy(op).addScaledVector(up, lv * cardH);
+      pos.setXYZ(k, vp.x, vp.y, vp.z);
+    }
+  }
+  pos.needsUpdate = true;
+}
+function poseGrid(c, q) {
+  const g = computeGridSlot(c.i, asp);
+  c.rect = g;
+  if (q === 1 && c.settledKey === layoutKey) return;
+  const pos = c.geo.attributes.position;
+  const cx = g.c - (cols - 1) / 2, dx = cx * 1.15, dy = g.r < rows / 2 ? 1 : -1;
+  const ox = dx * g.vw * .58 * (1 - q), oy = dy * g.vh * (Math.abs(cx) < .6 ? .85 : .34) * (1 - q), tilt = (1 - q) * .2 * (cx || .5) * dy;
+  const cs = Math.cos(tilt), sn = Math.sin(tilt);
+  for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+    const k = iy * (NX + 1) + ix, x = (ix / NX - .5) * g.w, y = (.5 - iy / NY) * g.h;
+    pos.setXYZ(k, g.x + ox + x * cs - y * sn, g.y + oy + x * sn + y * cs, -GZ - (1 - q) * .6 * Math.sin(ix / NX * Math.PI));
+  }
+  pos.needsUpdate = true;
+  c.settledKey = q === 1 ? layoutKey : '';
+}
+
+const RIB_A = .14, RIB_B = .63;
+const elBgGrad = $('bg-grad'), elL1 = $('l1'), elL2 = $('l2'), elCap = $('cap'), elRule = $('rule');
+const introEls = ['hint', 'pager', 'cross', 'glow'].map(id => ({id, el: $(id), interactive: id === 'hint' || id === 'pager'}));
+function setVideos(fn) { cards.forEach(c => fn(c)); }
+function render() {
+  const pp = p * .80;
+  elBgGrad.style.transform = `translate3d(0,${-pp * 220}vh,0)`;
+  const mobile = W <= 760;
+  const hp = computeHeadlinePose(pp, mobile);
+  if (hp.run !== lastRun || hp.rise !== lastRise) {
+    lastRun = hp.run;
+    lastRise = hp.rise;
+    elL1.style.transform = `translate3d(${hp.run}vw,${hp.yShiftVh}vh,0)`;
+    elL2.style.transform = `translate3d(${-hp.run}vw,${hp.yShiftVh}vh,0)`;
+  }
+  if (hp.hlOpacity !== lastHlOpacity) {
+    lastHlOpacity = hp.hlOpacity;
+    const vis = hp.hlOpacity > .005 ? 'visible' : 'hidden';
+    elL1.style.opacity = hp.hlOpacity;
+    elL2.style.opacity = hp.hlOpacity;
+    elL1.style.visibility = vis;
+    elL2.style.visibility = vis;
+  }
+  if (hp.capOpacity !== lastCapA) {
+    lastCapA = hp.capOpacity;
+    elCap.style.opacity = hp.capOpacity;
+    elCap.style.visibility = hp.capOpacity > .005 ? 'visible' : 'hidden';
+    elCap.style.pointerEvents = hp.capOpacity > .05 ? 'auto' : 'none';
+  }
+  if (hp.capOpacity > 0) {
+    elCap.style.transform = mobile
+      ? `translate(-50%,${hp.yShiftVh}vh)`
+      : `translate(-50%,calc(-50% + ${hp.yShiftVh}vh))`;
+  }
+  const intro = 1 - span(pp, 0, .05);
+  if (intro !== lastIntro) {
+    lastIntro = intro;
+    for (const item of introEls) {
+      item.el.style.opacity = intro;
+      if (item.interactive) item.el.style.pointerEvents = intro > .05 ? 'auto' : 'none';
+    }
+  }
+  const ruleScale = ease(span(pp, .62, .725));
+  if (ruleScale !== lastRule) {
+    lastRule = ruleScale;
+    elRule.style.transform = `scaleX(${ruleScale})`;
+  }
+  // ribbon, then the grid
+  const cardW = CARD_W * rScale, stepS = STEP * rScale;
+  const pr = span(pp, RIB_A, RIB_B), head = mix(0, PATH_L + cards.length * stepS, pr);
+  for (const c of cards) {
+    const s = head - c.i * stepS, end = PATH_L - cardW;
+    if (s < end) {
+      c.mesh.visible = s > cardW; c.rect = null;
+      if (c.mesh.visible) poseRibbon(c, head, rScale);
+    } else if (c.i < cols * rows) {
+      // each card flies to its slot the moment it leaves the rail
+      const st = mix(RIB_A, RIB_B, (end + c.i * stepS) / (PATH_L + cards.length * stepS)), q = out(span(pp, st, st + .13));
+      c.mesh.visible = q > .001;
+      if (c.mesh.visible) poseGrid(c, q);
+    } else { c.mesh.visible = false; c.rect = null; }
+  }
+  renderer.render(scene, camera);
+}
+
+/* ---------- backend portfolio hydration ---------- */
+function safeHref(url) {
+  if (typeof url !== 'string') return '#';
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === '#') return '#';
+  if (trimmed.startsWith('#') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:' || parsed.protocol === 'tel:') {
+      return trimmed;
+    }
+  } catch {}
+  return '#';
+}
+function bindLink(el, url) {
+  if (!el) return;
+  const clean = safeHref(url);
+  el.setAttribute('href', clean);
+  if (clean.startsWith('http://') || clean.startsWith('https://')) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener noreferrer');
+  } else {
+    el.removeAttribute('target');
+    el.removeAttribute('rel');
+  }
+}
+for (const linkEl of [$('talk-link'), $('menu-link'), $('showreel-link'), $('footer-talk-link'), $('footer-showreel-link')]) {
+  linkEl?.addEventListener('click', e => {
+    if (linkEl.getAttribute('href') === '#') {
+      e.preventDefault();
+      if (linkEl.id === 'talk-link' || linkEl.id === 'menu-link') {
+        $('site-footer')?.scrollIntoView({behavior:'smooth'});
+      }
+    }
+  });
+}
+for (const sEl of [$('social-link-1'), $('social-link-2'), $('social-link-3')]) {
+  sEl?.addEventListener('click', e => {
+    if (sEl.getAttribute('href') === '#') e.preventDefault();
+  });
+}
+$('nav-top')?.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+$('nav-works')?.addEventListener('click', () => {
+  const t = $('track');
+  if (t) scrollTo({top:Math.max(0, t.offsetHeight - innerHeight), behavior:'smooth'});
+});
+
+const originalFields = {};
+const originalWorkTitles = new Array(WORK_SLOT_COUNT).fill('');
+const originalStaticTexts = {};
+document.querySelectorAll('[data-tr]').forEach(el => {
+  originalStaticTexts[el.dataset.tr] = el.textContent || '';
+});
+let activeTranslationOverlay = null;
+
+function renderFieldsToDom(fieldsMap) {
+  if (!fieldsMap) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if (key === 'logo') {
+      if (typeof originalFields.logo === 'string') el.textContent = originalFields.logo;
+      return;
+    }
+    const val = (activeTranslationOverlay && typeof activeTranslationOverlay[key] === 'string')
+      ? activeTranslationOverlay[key]
+      : fieldsMap[key];
+    if (typeof val === 'string') el.textContent = val;
+  });
+}
+
+function applyWorkMedia(idx, work) {
+  const c = cards[idx];
+  if (!c || !work) return;
+  if (typeof work.title === 'string') {
+    originalWorkTitles[idx] = work.title.trim();
+    const tKey = `work_${idx}`;
+    c.title = (activeTranslationOverlay && typeof activeTranslationOverlay[tKey] === 'string')
+      ? activeTranslationOverlay[tKey]
+      : originalWorkTitles[idx];
+  }
+  const src = typeof work.src === 'string' ? work.src.trim() : '';
+  const kind = work.kind === 'image' ? 'image' : 'video';
+  if (!src) {
+    c.kind = kind;
+    c.currentSrc = '';
+    c.v.pause();
+    if (c.v.hasAttribute('src')) {
+      c.v.removeAttribute('src');
+      c.v.load();
+    }
+    if (c.imgTex) { c.imgTex.dispose(); c.imgTex = null; }
+    c.mat.uniforms.ready.value = 0;
+    needsRender = true;
+    return;
+  }
+  if (kind === 'image') {
+    if (c.kind === 'image' && c.currentSrc === src) return;
+    c.kind = 'image';
+    c.currentSrc = src;
+    c.v.pause();
+    c.mat.uniforms.ready.value = 0;
+    const img = new Image();
+    if (/^https?:\/\//i.test(src)) img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (c.currentSrc !== src || c.kind !== 'image') return;
+      const imgTex = new THREE.Texture(img);
+      imgTex.colorSpace = THREE.NoColorSpace;
+      imgTex.minFilter = THREE.LinearFilter;
+      imgTex.magFilter = THREE.LinearFilter;
+      imgTex.generateMipmaps = false;
+      imgTex.needsUpdate = true;
+      if (c.imgTex) c.imgTex.dispose();
+      c.imgTex = imgTex;
+      c.mat.uniforms.map.value = imgTex;
+      applyCoverAspect(c, img.naturalWidth, img.naturalHeight);
+    };
+    img.src = src;
+  } else {
+    if (c.kind === 'video' && c.currentSrc === src) return;
+    if (c.imgTex) { c.imgTex.dispose(); c.imgTex = null; }
+    c.kind = 'video';
+    c.currentSrc = src;
+    c.mat.uniforms.ready.value = 0;
+    c.mat.uniforms.map.value = c.tex;
+    if (/^https?:\/\//i.test(src)) c.v.crossOrigin = 'anonymous';
+    else c.v.removeAttribute('crossorigin');
+    c.v.src = src;
+    c.v.load();
+  }
+}
+
+function applyHeroFont(heroFontId) {
+  const opt = getHeroFontOption(heroFontId);
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--hl-font', opt.fontFamily);
+  rootStyle.setProperty('--hl-weight', String(opt.fontWeight));
+  rootStyle.setProperty('--hl-track', opt.letterSpacing);
+  rootStyle.setProperty('--hl-track-mob', opt.mobileLetterSpacing);
+  rootStyle.setProperty('--hl-lh', String(opt.lineHeight));
+  rootStyle.setProperty('--hl-size-scale', String(opt.sizeScale));
+}
+
+function applyPortfolioSnapshot(data) {
+  if (!data || typeof data !== 'object') return;
+  applyHeroFont(data?.heroFont);
+  if (data?.fields && typeof data.fields === 'object') {
+    Object.assign(originalFields, data.fields);
+    renderFieldsToDom(originalFields);
+    const l1 = data.fields.l1 || '';
+    const l2 = data.fields.l2 || '';
+    const logo = (data.fields.logo || '').trim();
+    const headline = `${l1} ${l2}`.replace(/\s+/g, ' ').trim();
+    const h1 = document.querySelector('h1');
+    if (h1) h1.setAttribute('aria-label', headline || logo || 'Portfolio');
+    const pageTitle = logo && headline ? `${logo} — ${headline}` : (logo || headline || 'Studio Portfolio');
+    const pageDesc = (data.fields.botp || data.fields.cap || '').replace(/\s+/g, ' ').trim();
+    document.title = pageTitle;
+    const setMeta = (sel, val) => { const m = document.querySelector(sel); if (m && val) m.setAttribute('content', val); };
+    setMeta('meta[property="og:title"]', pageTitle);
+    setMeta('meta[name="twitter:title"]', pageTitle);
+    if (pageDesc) {
+      setMeta('meta[name="description"]', pageDesc);
+      setMeta('meta[property="og:description"]', pageDesc);
+      setMeta('meta[name="twitter:description"]', pageDesc);
+    }
+
+    const hintEl = $('hint');
+    if (hintEl) hintEl.style.display = (data.fields.hint || '').trim() ? '' : 'none';
+    const talkEl = $('talk-link');
+    if (talkEl) talkEl.style.display = (data.fields.talk || '').trim() ? '' : 'none';
+    const menuEl = $('menu-link');
+    if (menuEl) menuEl.style.display = (data.fields.menu || '').trim() ? '' : 'none';
+    const footerTalkEl = $('footer-talk-link');
+    if (footerTalkEl) footerTalkEl.style.display = (data.fields.talk || '').trim() ? '' : 'none';
+    const showreelEl = $('showreel-link');
+    if (showreelEl) showreelEl.style.display = (data.fields.showreel || '').trim() ? '' : 'none';
+    const footerShowreelEl = $('footer-showreel-link');
+    if (footerShowreelEl) footerShowreelEl.style.display = (data.fields.showreel || '').trim() ? '' : 'none';
+
+    const cats = [data.fields.cat1, data.fields.cat2, data.fields.cat3, data.fields.cat4].map(c => (c || '').trim());
+    const hasCats = cats.some(Boolean);
+    const botCats = $('bot-categories');
+    if (botCats) {
+      botCats.style.display = hasCats ? '' : 'none';
+      botCats.querySelectorAll('.cat-sep').forEach((sep, idx) => {
+        sep.style.display = cats[idx] && cats.slice(idx + 1).some(Boolean) ? '' : 'none';
+      });
+    }
+    const footerCats = $('footer-categories');
+    if (footerCats) {
+      footerCats.style.display = hasCats ? '' : 'none';
+      footerCats.querySelectorAll('.fcat-sep').forEach((sep, idx) => {
+        sep.style.display = cats[idx] && cats.slice(idx + 1).some(Boolean) ? '' : 'none';
+      });
+    }
+  }
+  const safeLogoSrc = sanitizeClientDisplayUrl(data?.brandLogo?.src);
+  const isCustomLogo = Boolean(data?.brandLogo?.custom);
+  const isSafeLogoSrc = Boolean(isCustomLogo && safeLogoSrc);
+  const brandLabel = (data?.fields?.logo || 'Brand logo').trim() || 'Brand logo';
+  for (const pair of [
+    {svg: $('brand-logo-svg'), img: $('brand-logo-img')},
+    {svg: $('footer-logo-svg'), img: $('footer-logo-img')},
+  ]) {
+    if (isSafeLogoSrc && pair.img) {
+      pair.img.src = safeLogoSrc;
+      pair.img.alt = brandLabel;
+      pair.img.hidden = false;
+      pair.img.style.display = 'block';
+      if (pair.svg) {
+        pair.svg.setAttribute('hidden', '');
+        pair.svg.style.display = 'none';
+      }
+    } else if (isCustomLogo) {
+      if (pair.img) {
+        pair.img.hidden = true;
+        pair.img.style.display = 'none';
+        pair.img.removeAttribute('src');
+      }
+      if (pair.svg) {
+        pair.svg.setAttribute('hidden', '');
+        pair.svg.style.display = 'none';
+      }
+    } else {
+      if (pair.img) {
+        pair.img.hidden = true;
+        pair.img.style.display = 'none';
+        pair.img.removeAttribute('src');
+      }
+      if (pair.svg) {
+        pair.svg.removeAttribute('hidden');
+        pair.svg.style.display = '';
+      }
+    }
+  }
+  if (data?.links && typeof data.links === 'object') {
+    bindLink($('talk-link'), data.links.talkUrl);
+    bindLink($('menu-link'), data.links.menuUrl);
+    const showreelTarget = (data.links.showreelUrl && data.links.showreelUrl !== '#') ? data.links.showreelUrl : '/showreel';
+    bindLink($('showreel-link'), showreelTarget);
+    bindLink($('footer-talk-link'), data.links.talkUrl);
+    bindLink($('footer-showreel-link'), showreelTarget);
+  }
+  if (data?.contact && typeof data.contact === 'object') {
+    const ct = data.contact;
+    const emailEl = $('contact-email-link');
+    if (emailEl) {
+      const em = (ct.email || '').trim();
+      emailEl.textContent = em;
+      emailEl.style.display = em ? '' : 'none';
+      if (em) {
+        emailEl.setAttribute('href', buildGmailComposeUrl(em));
+        emailEl.setAttribute('target', '_blank');
+        emailEl.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        emailEl.setAttribute('href', '#');
+        emailEl.removeAttribute('target');
+        emailEl.removeAttribute('rel');
+      }
+    }
+    const phoneEl = $('contact-phone-link');
+    const ph = (ct.phone || '').trim();
+    if (phoneEl) {
+      phoneEl.textContent = ph;
+      phoneEl.style.display = ph ? '' : 'none';
+      phoneEl.setAttribute('href', ph ? `tel:${ph.replace(/[^\d+]/g, '')}` : '#');
+    }
+    const waFab = $('whatsapp-fab');
+    if (waFab) {
+      const waUrl = buildWhatsAppUrl(ph);
+      waFab.setAttribute('href', waUrl || '#');
+      waFab.hidden = !waUrl;
+      waFab.style.display = waUrl ? 'inline-flex' : 'none';
+      if (typeof syncWhatsAppPosition === 'function') syncWhatsAppPosition();
+    }
+    const locEl = $('contact-location-text');
+    if (locEl) {
+      locEl.textContent = ct.location || '';
+      locEl.style.display = ct.location ? '' : 'none';
+    }
+    const copyEl = $('contact-copyright-text');
+    if (copyEl && typeof ct.copyright === 'string') {
+      copyEl.textContent = ct.copyright;
+    }
+    const socials = [
+      {el: $('social-link-1'), label: ct.social1Label, url: ct.social1Url},
+      {el: $('social-link-2'), label: ct.social2Label, url: ct.social2Url},
+      {el: $('social-link-3'), label: ct.social3Label, url: ct.social3Url},
+    ];
+    for (const s of socials) {
+      if (!s.el) continue;
+      const lbl = (s.label || '').trim();
+      s.el.textContent = lbl;
+      s.el.style.display = lbl ? '' : 'none';
+      bindLink(s.el, s.url);
+    }
+  }
+  if (Array.isArray(data?.works)) {
+    data.works.forEach((w, idx) => applyWorkMedia(typeof w.slot === 'number' ? w.slot : idx, w));
+  }
+  const bm = data?.backgroundMusic;
+  const nextMusicSrc = bm?.custom ? sanitizeClientDisplayUrl(bm.src) : '';
+  const nextMusicVolume = clampMusicVolume(bm?.volume, DEFAULT_MUSIC_VOLUME);
+  configureBackgroundMusic(nextMusicSrc, nextMusicVolume);
+}
+
+let portfolioReady = false;
+function markPortfolioReady() {
+  if (portfolioReady) return;
+  portfolioReady = true;
+  document.body.classList.add('portfolio-ready');
+  needsRender = true;
+}
+
+async function hydrateMissingSlotMedia(data, vaultPromise) {
+  if (!data || typeof data !== 'object') return false;
+  let updated = false;
+  let cachedVault;
+  const getVault = async () => {
+    if (cachedVault !== undefined) return cachedVault;
+    cachedVault = await vaultPromise.catch(() => null);
+    return cachedVault;
+  };
+  const loadAssetFallback = async assetId => {
+    const vault = await getVault();
+    if (vault) {
+      if (assetId === 'logo' && vault.logoMedia?.blob) {
+        return URL.createObjectURL(vault.logoMedia.blob);
+      }
+      if (assetId === 'music' && vault.musicMedia?.blob) {
+        return URL.createObjectURL(vault.musicMedia.blob);
+      }
+      if (assetId.startsWith('work_')) {
+        const slotIdx = Number(assetId.slice(5));
+        const entry = vault.workMedia?.[slotIdx];
+        if (entry?.blob) return URL.createObjectURL(entry.blob);
+      }
+    }
+    const cached = await readCachedMediaAsset(assetId).catch(() => null);
+    if (cached?.url) return cached.url;
+    if (!hasCloudQuotaBackoff()) {
+      const cloud = await fetchMediaAssetFromCloud(assetId).catch(() => null);
+      return cloud?.url || '';
+    }
+    return '';
+  };
+
+  if (data.brandLogo?.custom && !sanitizeClientDisplayUrl(data.brandLogo.src)) {
+    const logoUrl = await loadAssetFallback('logo');
+    if (logoUrl) {
+      data.brandLogo = {...data.brandLogo, src: logoUrl};
+      updated = true;
+    }
+  }
+  if (data.backgroundMusic?.custom && !sanitizeClientDisplayUrl(data.backgroundMusic.src)) {
+    const musicUrl = await loadAssetFallback('music');
+    if (musicUrl) {
+      data.backgroundMusic = {...data.backgroundMusic, src: musicUrl};
+      updated = true;
+    }
+  }
+  if (Array.isArray(data.works)) {
+    for (let i = 0; i < data.works.length; i++) {
+      const w = data.works[i];
+      if (w?.custom && !sanitizeClientDisplayUrl(w.src)) {
+        const wUrl = await loadAssetFallback(`work_${typeof w.slot === 'number' ? w.slot : i}`);
+        if (wUrl) {
+          w.src = wUrl;
+          updated = true;
+        }
+      }
+    }
+  }
+  return updated;
+}
+
+let checkedCloudOnHome = false;
+
+async function hydratePortfolio() {
+  const fallbackTimer = setTimeout(markPortfolioReady, 5000);
+  try {
+    const vaultPromise = loadAdminVault().catch(() => null);
+    const localRes = await fetch('/api/portfolio', {cache: 'no-store'}).catch(() => null);
+    if (localRes && localRes.ok) {
+      const localData = await localRes.json();
+      if (localData) {
+        let resolvedData = localData;
+        if (isPortfolioAtFactoryDefaults(localData)) {
+          const vault = await vaultPromise;
+          const vaultPortfolio = hydratePortfolioFromVault(vault);
+          if (vaultPortfolio) {
+            resolvedData = vaultPortfolio;
+          } else {
+            const cachedRes = await readCachedCloudPortfolio().catch(() => null);
+            if (cachedRes?.portfolio && !isPortfolioAtFactoryDefaults(cachedRes.portfolio)) {
+              resolvedData = cachedRes.portfolio;
+            } else if (!hasCloudQuotaBackoff() && !checkedCloudOnHome) {
+              checkedCloudOnHome = true;
+              const cloudRes = await fetchCloudPortfolio({forceRefresh: false}).catch(() => null);
+              if (cloudRes?.portfolio && !isPortfolioAtFactoryDefaults(cloudRes.portfolio)) {
+                resolvedData = cloudRes.portfolio;
+              }
+            }
+          }
+        }
+        applyPortfolioSnapshot(resolvedData);
+        markPortfolioReady();
+        const recovered = await hydrateMissingSlotMedia(resolvedData, vaultPromise).catch(() => false);
+        if (recovered) applyPortfolioSnapshot(resolvedData);
+      }
+    } else {
+      const vault = await vaultPromise;
+      const vaultPortfolio = hydratePortfolioFromVault(vault);
+      if (vaultPortfolio) {
+        applyPortfolioSnapshot(vaultPortfolio);
+      } else {
+        const cachedRes = await readCachedCloudPortfolio().catch(() => null);
+        if (cachedRes?.portfolio) {
+          applyPortfolioSnapshot(cachedRes.portfolio);
+        }
+      }
+    }
+  } catch {}
+
+  clearTimeout(fallbackTimer);
+  markPortfolioReady();
+}
+hydratePortfolio();
+subscribePortfolioUpdates(() => {
+  void hydratePortfolio();
+});
+
+/* ---------- footer scroll reveal & WhatsApp bottom docking ---------- */
+const footerEl = $('site-footer');
+const waFabEl = $('whatsapp-fab');
+function syncWhatsAppPosition() {
+  if (!waFabEl || waFabEl.hidden) return;
+  const mobile = innerWidth <= 760;
+  const baseBottomPx = mobile ? 54 : 66;
+  const footerClearancePx = mobile ? 48 : 58;
+  const footerTop = footerEl ? footerEl.getBoundingClientRect().top : null;
+  const nextBottom = computeFloatingWhatsAppBottom({
+    viewportHeight: innerHeight,
+    footerTop,
+    baseBottomPx,
+    footerClearancePx,
+  });
+  waFabEl.style.bottom = `${nextBottom}px`;
+}
+addEventListener('scroll', syncWhatsAppPosition, {passive: true});
+addEventListener('resize', syncWhatsAppPosition);
+syncWhatsAppPosition();
+if (footerEl) {
+  if ('IntersectionObserver' in window) {
+    footerEl.classList.add('sf-anim');
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        document.body.classList.toggle('footer-in-view', entry.isIntersecting);
+        if (entry.isIntersecting) {
+          footerEl.classList.add('is-visible');
+        }
+      }
+    }, {threshold: 0.02});
+    io.observe(footerEl);
+  } else {
+    footerEl.classList.add('is-visible');
+  }
+}
+
+/* ---------- card hover ---------- */
+const nameEl = $('name');
+function hitCardAt(clientX, clientY) {
+  if (p * .80 <= .722) return null;
+  const nx = (clientX / W - .5), ny = (.5 - clientY / H);
+  for (const c of cards) {
+    const g = c.rect; if (!g) continue;
+    const x = nx * g.vw, y = ny * g.vh;
+    if (Math.abs(x - g.x) < g.w / 2 && Math.abs(y - g.y) < g.h / 2) return c;
+  }
+  return null;
+}
+$('stage').addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  const hit = e.target.closest('.acts,#hint,#pager,.bot .r,#translator-backdrop') ? null : hitCardAt(e.clientX, e.clientY);
+  nameEl.style.opacity = hit ? 1 : 0;
+  $('stage').classList.toggle('card-hover', !!hit);
+  if (hit) { nameEl.textContent = hit.title; nameEl.style.transform = `translate(${e.clientX + 14}px,${e.clientY + 16}px)`; }
+});
+
+/* ---------- website language & live voice translator ---------- */
+const translateBtn = $('translate-toggle');
+const translateCodeEl = $('translate-code');
+const TRANSLATABLE_FIELD_KEYS = ['l1', 'l2', 'cap', 'hint', 'talk', 'menu', 'showreel', 'botp', 'cat1', 'cat2', 'cat3', 'cat4'];
+
+const translatorDrawer = mountTranslatorDrawer({
+  getCurrentTexts: () => {
+    const map = {};
+    for (const key of TRANSLATABLE_FIELD_KEYS) {
+      const val = (originalFields[key] || '').trim();
+      if (val) map[key] = val;
+    }
+    for (const [key, val] of Object.entries(originalStaticTexts)) {
+      if (val.trim()) map[key] = val.trim();
+    }
+    originalWorkTitles.forEach((title, idx) => {
+      if (title) map[`work_${idx}`] = title;
+    });
+    return map;
+  },
+  applyTranslatedTexts: translations => {
+    activeTranslationOverlay = translations;
+    renderFieldsToDom(originalFields);
+    document.querySelectorAll('[data-tr]').forEach(el => {
+      const key = el.dataset.tr;
+      if (typeof translations[key] === 'string') el.textContent = translations[key];
+    });
+    cards.forEach((c, idx) => {
+      const tKey = `work_${idx}`;
+      if (typeof translations[tKey] === 'string') c.title = translations[tKey];
+    });
+    needsRender = true;
+  },
+  restoreOriginalTexts: () => {
+    activeTranslationOverlay = null;
+    renderFieldsToDom(originalFields);
+    document.querySelectorAll('[data-tr]').forEach(el => {
+      const key = el.dataset.tr;
+      if (typeof originalStaticTexts[key] === 'string') el.textContent = originalStaticTexts[key];
+    });
+    cards.forEach((c, idx) => {
+      c.title = originalWorkTitles[idx] || '';
+    });
+    needsRender = true;
+  },
+  onLanguageBadgeChange: (shortCode, isActive) => {
+    if (translateCodeEl) translateCodeEl.textContent = shortCode;
+    translateBtn?.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  },
+  onBeforeLiveAudio: () => {
+    if (musicEnabled) {
+      musicEnabled = false;
+      try {
+        localStorage.setItem(STORAGE_MUTE_KEY, '1');
+      } catch {}
+      stopAmbientMusic();
+    }
+  },
+  onOpenChange: isOpen => {
+    translateBtn?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  },
+});
+
+translateBtn?.addEventListener('click', () => {
+  translatorDrawer.toggle();
+});
+
+/* ---------- top-right background music (custom audio or calm chord fallback) ---------- */
+const soundBtn = $('sound-toggle');
+const soundLabel = $('sound-label');
+let musicEnabled = true;
+try {
+  musicEnabled = localStorage.getItem(STORAGE_MUTE_KEY) !== '1';
+} catch {}
+
+let customMusicSrc = '';
+let customMusicVolume = DEFAULT_MUSIC_VOLUME;
+let customAudioFailed = false;
+let customAudioEl = null;
+let customFadeRaf = 0;
+
+let audioCtx = null;
+let masterGain = null;
+let padFilter = null;
+let chordTimer = null;
+let suspendTimer = null;
+let chordIdx = 0;
+
+function hasActiveCustomTrack() {
+  return Boolean(customMusicSrc && !customAudioFailed);
+}
+
+function syncSoundUi() {
+  if (!soundBtn) return;
+  const meta = getSoundButtonMeta(musicEnabled);
+  soundBtn.setAttribute('aria-pressed', meta.ariaPressed);
+  soundBtn.setAttribute('aria-label', meta.ariaLabel);
+  const contextRunning = hasActiveCustomTrack()
+    ? Boolean(customAudioEl && !customAudioEl.paused && !customAudioEl.ended)
+    : Boolean(audioCtx && audioCtx.state === 'running');
+  soundBtn.setAttribute(
+    'data-audio-state',
+    resolvePlaybackState({
+      enabled: musicEnabled,
+      contextRunning,
+    }),
+  );
+  if (soundLabel) soundLabel.textContent = meta.label;
+}
+
+function cancelCustomFade() {
+  if (customFadeRaf) {
+    cancelAnimationFrame(customFadeRaf);
+    customFadeRaf = 0;
+  }
+}
+
+function rampCustomAudioVolume(targetVol, durationMs, onDone) {
+  cancelCustomFade();
+  if (!customAudioEl) {
+    onDone?.();
+    return;
+  }
+  const el = customAudioEl;
+  const startVol = el.volume;
+  const target = clampMusicVolume(targetVol, customMusicVolume);
+  if (durationMs <= 0 || Math.abs(target - startVol) < 0.005) {
+    el.volume = target;
+    onDone?.();
+    return;
+  }
+  const startNow = performance.now();
+  const stepFade = now => {
+    const t = Math.min(1, (now - startNow) / durationMs);
+    const eased = 1 - Math.pow(1 - t, 2);
+    el.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * eased));
+    if (t < 1) {
+      customFadeRaf = requestAnimationFrame(stepFade);
+    } else {
+      customFadeRaf = 0;
+      onDone?.();
+    }
+  };
+  customFadeRaf = requestAnimationFrame(stepFade);
+}
+
+function ensureCustomAudioElement() {
+  if (customAudioEl) return customAudioEl;
+  const el = new Audio();
+  el.loop = true;
+  el.preload = 'auto';
+  el.volume = 0;
+  el.addEventListener('playing', syncSoundUi);
+  el.addEventListener('pause', syncSoundUi);
+  el.addEventListener('error', () => {
+    if (!customMusicSrc) return;
+    customAudioFailed = true;
+    cancelCustomFade();
+    syncSoundUi();
+    if (musicEnabled) {
+      startAmbientMusic();
+    }
+  });
+  customAudioEl = el;
+  return el;
+}
+
+function stopChordLoop() {
+  if (chordTimer) {
+    clearInterval(chordTimer);
+    chordTimer = null;
+  }
+}
+
+function stopChordSynth(immediate = false) {
+  stopChordLoop();
+  if (audioCtx && masterGain) {
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+    masterGain.gain.linearRampToValueAtTime(0, now + (immediate ? 0.08 : 0.35));
+    if (suspendTimer) clearTimeout(suspendTimer);
+    suspendTimer = setTimeout(() => {
+      if ((!musicEnabled || hasActiveCustomTrack()) && audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend().catch(() => {}).finally(syncSoundUi);
+      }
+    }, immediate ? 120 : 420);
+  }
+}
+
+function ensureAudioGraph() {
+  if (audioCtx) return true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return false;
+  audioCtx = new AudioCtx();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+
+  padFilter = audioCtx.createBiquadFilter();
+  padFilter.type = 'lowpass';
+  padFilter.frequency.setValueAtTime(540, audioCtx.currentTime);
+  padFilter.Q.setValueAtTime(0.65, audioCtx.currentTime);
+
+  const delay = audioCtx.createDelay(1.0);
+  delay.delayTime.setValueAtTime(0.42, audioCtx.currentTime);
+  const delayFb = audioCtx.createGain();
+  delayFb.gain.setValueAtTime(0.26, audioCtx.currentTime);
+  const delayFilter = audioCtx.createBiquadFilter();
+  delayFilter.type = 'lowpass';
+  delayFilter.frequency.setValueAtTime(420, audioCtx.currentTime);
+
+  padFilter.connect(masterGain);
+  padFilter.connect(delay);
+  delay.connect(delayFilter);
+  delayFilter.connect(delayFb);
+  delayFb.connect(delay);
+  delayFilter.connect(masterGain);
+  masterGain.connect(audioCtx.destination);
+  return true;
+}
+
+function playCalmChord() {
+  if (!audioCtx || !padFilter || !musicEnabled || hasActiveCustomTrack() || audioCtx.state !== 'running') return;
+  const chord = CALM_CHORD_PROGRESSION[chordIdx];
+  chordIdx = nextChordIndex(chordIdx);
+  const now = audioCtx.currentTime;
+  const dur = 7.4;
+
+  for (const freq of chord) {
+    const voiceGain = audioCtx.createGain();
+    voiceGain.gain.setValueAtTime(0.0001, now);
+    voiceGain.gain.linearRampToValueAtTime(0.18, now + 2.5);
+    voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    const oscA = audioCtx.createOscillator();
+    oscA.type = 'sine';
+    oscA.frequency.setValueAtTime(freq, now);
+    oscA.detune.setValueAtTime(-3, now);
+
+    const oscB = audioCtx.createOscillator();
+    oscB.type = 'triangle';
+    oscB.frequency.setValueAtTime(freq, now);
+    oscB.detune.setValueAtTime(4, now);
+
+    const oscBGain = audioCtx.createGain();
+    oscBGain.gain.setValueAtTime(0.26, now);
+
+    oscA.connect(voiceGain);
+    oscB.connect(oscBGain);
+    oscBGain.connect(voiceGain);
+    voiceGain.connect(padFilter);
+
+    oscA.start(now);
+    oscB.start(now);
+    oscA.stop(now + dur + 0.05);
+    oscB.stop(now + dur + 0.05);
+    oscA.onended = () => {
+      oscA.disconnect();
+      oscB.disconnect();
+      oscBGain.disconnect();
+      voiceGain.disconnect();
+    };
+  }
+}
+
+async function startAmbientMusic() {
+  if (!musicEnabled) {
+    syncSoundUi();
+    return;
+  }
+
+  if (hasActiveCustomTrack()) {
+    stopChordSynth(true);
+    const el = ensureCustomAudioElement();
+    if (el.getAttribute('data-track-src') !== customMusicSrc) {
+      el.setAttribute('data-track-src', customMusicSrc);
+      el.src = customMusicSrc;
+    }
+    try {
+      await el.play();
+      if (!musicEnabled || !hasActiveCustomTrack()) {
+        el.pause();
+        syncSoundUi();
+        return;
+      }
+      rampCustomAudioVolume(customMusicVolume, 650);
+    } catch {}
+    syncSoundUi();
+    return;
+  }
+
+  if (!ensureAudioGraph() || !audioCtx || !masterGain) {
+    syncSoundUi();
+    return;
+  }
+  if (suspendTimer) {
+    clearTimeout(suspendTimer);
+    suspendTimer = null;
+  }
+  try {
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+  } catch {}
+  if (!musicEnabled || hasActiveCustomTrack() || audioCtx.state !== 'running') {
+    syncSoundUi();
+    return;
+  }
+  const now = audioCtx.currentTime;
+  const targetGain = computeChordMasterGain(customMusicVolume);
+  masterGain.gain.cancelScheduledValues(now);
+  masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+  masterGain.gain.linearRampToValueAtTime(targetGain, now + 1.4);
+  if (!chordTimer) {
+    playCalmChord();
+    chordTimer = setInterval(playCalmChord, 6400);
+  }
+  syncSoundUi();
+}
+
+function stopAmbientMusic() {
+  if (customAudioEl && !customAudioEl.paused) {
+    const el = customAudioEl;
+    rampCustomAudioVolume(0, 300, () => {
+      if (!musicEnabled) el.pause();
+      syncSoundUi();
+    });
+  } else {
+    cancelCustomFade();
+  }
+  stopChordSynth(false);
+  syncSoundUi();
+}
+
+function configureBackgroundMusic(nextSrc, nextVolume) {
+  const cleanSrc = typeof nextSrc === 'string' ? nextSrc.trim() : '';
+  const cleanVol = clampMusicVolume(nextVolume, DEFAULT_MUSIC_VOLUME);
+  const srcChanged = cleanSrc !== customMusicSrc;
+  const volChanged = cleanVol !== customMusicVolume;
+  customMusicSrc = cleanSrc;
+  customMusicVolume = cleanVol;
+  if (srcChanged) {
+    customAudioFailed = false;
+  }
+
+  if (srcChanged) {
+    if (hasActiveCustomTrack()) {
+      stopChordSynth(true);
+      if (musicEnabled) {
+        startAmbientMusic();
+      } else {
+        const el = ensureCustomAudioElement();
+        el.setAttribute('data-track-src', customMusicSrc);
+        el.src = customMusicSrc;
+      }
+    } else {
+      if (customAudioEl && !customAudioEl.paused) {
+        cancelCustomFade();
+        customAudioEl.pause();
+        customAudioEl.removeAttribute('src');
+        customAudioEl.removeAttribute('data-track-src');
+        customAudioEl.load();
+      }
+      if (musicEnabled) {
+        startAmbientMusic();
+      }
+    }
+  } else if (volChanged && musicEnabled) {
+    if (hasActiveCustomTrack() && customAudioEl && !customAudioEl.paused) {
+      rampCustomAudioVolume(customMusicVolume, 220);
+    } else if (audioCtx && masterGain && audioCtx.state === 'running') {
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(computeChordMasterGain(customMusicVolume), now + 0.25);
+    }
+  }
+  syncSoundUi();
+}
+
+soundBtn?.addEventListener('click', () => {
+  musicEnabled = !musicEnabled;
+  try {
+    localStorage.setItem(STORAGE_MUTE_KEY, musicEnabled ? '0' : '1');
+  } catch {}
+  if (musicEnabled) {
+    startAmbientMusic();
+  } else {
+    stopAmbientMusic();
+  }
+});
+
+const unlockAmbientOnGesture = e => {
+  if (
+    e.target &&
+    typeof e.target.closest === 'function' &&
+    e.target.closest('#sound-toggle')
+  ) {
+    return;
+  }
+  if (!musicEnabled) return;
+  if (hasActiveCustomTrack()) {
+    if (!customAudioEl || customAudioEl.paused) startAmbientMusic();
+  } else if (!audioCtx || audioCtx.state !== 'running') {
+    startAmbientMusic();
+  }
+};
+for (const evt of ['pointerdown', 'keydown', 'touchstart']) {
+  addEventListener(evt, unlockAmbientOnGesture, {passive: true});
+}
+
+syncSoundUi();
+if (musicEnabled) startAmbientMusic();
+
+/* ---------- loop ---------- */
+let lastTime = 0, lastVideoRender = 0;
+const VIDEO_IDLE_INTERVAL_MS = isSoftwareGl ? 150 : 32;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    lastTime = 0;
+    for (const c of cards) if (c.kind === 'video' && !c.v.paused) c.v.pause();
+  } else {
+    needsRender = true;
+  }
+});
+
+function loop(now) {
+  if (!frozen && !document.hidden) {
+    const dt = lastTime ? (now - lastTime) * .001 : 1 / 60;
+    lastTime = now;
+    const nextP = smoothProgress(p, target, dt, W <= 760 ? 10.5 : 6.0);
+    const pChanged = nextP !== p;
+    p = nextP;
+
+    let hasPlayingVideo = false;
+    let videoFrameDirty = false;
+    for (const c of cards) {
+      if (c.kind === 'video') {
+        const shouldPlay = stageInViewport && c.mesh.visible;
+        if (shouldPlay) {
+          if (c.v.paused && c.v.readyState >= 2) c.v.play().catch(() => {});
+          if (!c.v.paused && c.v.readyState >= 2) {
+            hasPlayingVideo = true;
+            if (c.v.currentTime !== c.lastVideoTime) videoFrameDirty = true;
+          }
+        } else if (!c.v.paused) {
+          c.v.pause();
+        }
+      }
+    }
+
+    if (pChanged || needsRender) {
+      needsRender = false;
+      render();
+      if (hasPlayingVideo) {
+        lastVideoRender = now;
+        for (const c of cards) if (c.kind === 'video' && c.mesh.visible && !c.v.paused) c.lastVideoTime = c.v.currentTime;
+      }
+    } else if (stageInViewport && hasPlayingVideo && videoFrameDirty && now - lastVideoRender >= VIDEO_IDLE_INTERVAL_MS) {
+      lastVideoRender = now;
+      for (const c of cards) if (c.kind === 'video' && c.mesh.visible && !c.v.paused) c.lastVideoTime = c.v.currentTime;
+      renderer.render(scene, camera);
+    }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+  </body>
+</html>
